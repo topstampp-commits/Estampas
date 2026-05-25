@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Atelier Flow | Gestão de Personalizados</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="is-loading">
+    <section id="flashScreen" class="flash-screen" aria-live="polite">
+      <div class="flash-card">
+        <div class="scanner-ring">
+          <span>AF</span>
+        </div>
+        <p class="eyebrow">Sistema inteligente</p>
+        <h1>Preparando seu painel de gestão</h1>
+        <p id="flashMessage">Analisando pedidos, produção e financeiro...</p>
+        <div class="flash-progress" aria-hidden="true">
+          <span id="flashProgress"></span>
+        </div>
+        <div class="flash-steps">
+          <span class="active">Dados</span>
+          <span>Produção</span>
+          <span>Financeiro</span>
+          <span>Insights</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="app-shell" id="appShell" aria-hidden="true">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">AF</span>
+          <div>
+            <strong>Atelier Flow</strong>
+            <small>Gestão de Personalizados</small>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Navegação principal">
+          <button class="nav-item active" data-view="dashboard" type="button">
+            <span>Dashboard</span>
+          </button>
+          <button class="nav-item" data-view="orders" type="button">
+            <span>Pedidos</span>
+          </button>
+          <button class="nav-item" data-view="production" type="button">
+            <span>Produção</span>
+          </button>
+          <button class="nav-item" data-view="customers" type="button">
+            <span>Clientes</span>
+          </button>
+          <button class="nav-item" data-view="catalog" type="button">
+            <span>Catálogo</span>
+          </button>
+          <button class="nav-item" data-view="store" type="button">
+            <span>Loja Virtual</span>
+          </button>
+          <button class="nav-item" data-view="finance" type="button">
+            <span>Financeiro</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <span>Dados salvos neste navegador</span>
+          <button id="resetData" class="text-button" type="button">Restaurar exemplo</button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Painel operacional</p>
+            <h1 id="pageTitle">Dashboard</h1>
+          </div>
+          <div class="topbar-actions">
+            <label class="search">
+              <span>Buscar</span>
+              <input id="globalSearch" type="search" placeholder="Cliente, pedido, produto..." />
+            </label>
+            <button id="newOrderButton" class="primary-button" type="button">Novo pedido</button>
+          </div>
+        </header>
+
+        <section id="dashboard" class="view active-view">
+          <div class="dashboard-hero">
+            <div>
+              <p class="eyebrow">Central inteligente</p>
+              <h2>Dashboard interativo</h2>
+              <p id="smartSummary">Seu atelier está sendo analisado.</p>
+            </div>
+            <div class="hero-actions">
+              <button class="secondary-button" id="focusCriticalButton" type="button">Ver urgentes</button>
+              <button class="primary-button" data-open-order-modal type="button">Criar pedido</button>
+            </div>
+          </div>
+
+          <div class="metrics-grid">
+            <article class="metric">
+              <span>Receita prevista</span>
+              <strong id="metricRevenue">R$ 0,00</strong>
+              <small>Pedidos em aberto e finalizados</small>
+            </article>
+            <article class="metric">
+              <span>Pedidos ativos</span>
+              <strong id="metricActiveOrders">0</strong>
+              <small>Da aprovação à entrega</small>
+            </article>
+            <article class="metric">
+              <span>Lucro estimado</span>
+              <strong id="metricProfit">R$ 0,00</strong>
+              <small>Receita menos custos</small>
+            </article>
+            <article class="metric danger">
+              <span>Prazos críticos</span>
+              <strong id="metricDueSoon">0</strong>
+              <small>Entrega em até 3 dias</small>
+            </article>
+          </div>
+
+          <div class="insight-grid">
+            <article class="smart-panel">
+              <div class="panel-heading">
+                <h2>Diagnóstico inteligente</h2>
+                <span>tempo real</span>
+              </div>
+              <div id="smartInsights" class="smart-insights"></div>
+            </article>
+
+            <article class="smart-panel">
+              <div class="panel-heading">
+                <h2>Distribuição operacional</h2>
+                <span>pedidos por etapa</span>
+              </div>
+              <div id="donutChart" class="donut-chart" aria-label="Distribuição de pedidos por etapa">
+                <span id="donutTotal">0</span>
+              </div>
+              <div id="donutLegend" class="donut-legend"></div>
+            </article>
+          </div>
+
+          <div class="content-grid">
+            <section class="panel">
+              <div class="panel-heading">
+                <h2>Fila de Entregas</h2>
+                <span id="deliveryCount">0 pedidos</span>
+              </div>
+              <div id="deliveryList" class="stack-list"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <h2>Produção por etapa</h2>
+                <span>visão rápida</span>
+              </div>
+              <div id="stageBars" class="stage-bars"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="orders" class="view">
+          <div class="section-toolbar">
+            <div>
+              <h2>Pedidos</h2>
+              <p>Cadastre encomendas, acompanhe status, custos, pagamentos e ordens de serviço.</p>
+            </div>
+            <button class="primary-button" data-open-order-modal type="button">Adicionar pedido</button>
+          </div>
+          <div class="service-dashboard">
+            <article class="service-summary">
+              <span>Ordens de serviço abertas</span>
+              <strong id="serviceOpenCount">0</strong>
+              <small>OS em planejamento, arte ou execução</small>
+            </article>
+            <article class="service-summary warn">
+              <span>Alta prioridade</span>
+              <strong id="serviceHighPriorityCount">0</strong>
+              <small>Demandam atenção da produção</small>
+            </article>
+            <article class="service-summary">
+              <span>Checklist médio</span>
+              <strong id="serviceChecklistAverage">0%</strong>
+              <small>Progresso técnico das OS</small>
+            </article>
+          </div>
+          <div id="serviceOrdersBoard" class="service-orders-board"></div>
+          <div id="ordersTable" class="table-wrap"></div>
+        </section>
+
+        <section id="production" class="view">
+          <div class="section-toolbar">
+            <div>
+              <h2>Produção</h2>
+              <p>Arraste mentalmente a operação: aprovar arte, produzir, embalar e entregar.</p>
+            </div>
+          </div>
+          <div id="kanban" class="kanban"></div>
+        </section>
+
+        <section id="customers" class="view">
+          <div class="section-toolbar">
+            <div>
+              <h2>Clientes</h2>
+              <p>Histórico simples de compradores, contatos e gasto acumulado.</p>
+            </div>
+            <button id="newCustomerButton" class="secondary-button" type="button">Adicionar cliente</button>
+          </div>
+          <div id="customerGrid" class="card-grid"></div>
+        </section>
+
+        <section id="catalog" class="view">
+          <div class="section-toolbar">
+            <div>
+              <h2>Catálogo</h2>
+              <p>Produtos com imagens, galeria, descrições, preços e variações comerciais.</p>
+            </div>
+            <button id="newProductButton" class="secondary-button" type="button">Adicionar produto</button>
+          </div>
+          <div class="catalog-summary">
+            <article class="service-summary">
+              <span>Produtos cadastrados</span>
+              <strong id="catalogProductCount">0</strong>
+              <small>Itens disponíveis para venda</small>
+            </article>
+            <article class="service-summary">
+              <span>Ticket médio varejo</span>
+              <strong id="catalogRetailAverage">R$ 0,00</strong>
+              <small>Preço base ao consumidor</small>
+            </article>
+            <article class="service-summary warn">
+              <span>Economia atacado</span>
+              <strong id="catalogWholesaleSaving">0%</strong>
+              <small>Diferença média por peça</small>
+            </article>
+          </div>
+          <div id="catalogGrid" class="card-grid"></div>
+        </section>
+
+        <section id="store" class="view">
+          <div class="section-toolbar">
+            <div>
+              <h2>Loja Virtual</h2>
+              <p>Configure uma vitrine pública usando as informações do catálogo.</p>
+            </div>
+            <a class="primary-button link-button" href="loja.html" target="_blank" rel="noreferrer">Abrir loja</a>
+          </div>
+
+          <div class="store-admin-grid">
+            <section class="panel">
+              <div class="panel-heading">
+                <h2>Configuração da loja</h2>
+                <span>visível para clientes</span>
+              </div>
+              <form id="storeSettingsForm" class="form-grid single">
+                <label>
+                  Nome da loja
+                  <input id="storeName" placeholder="Ex.: Atelier Flow Personalizados" />
+                </label>
+                <label>
+                  Chamada principal
+                  <input id="storeHeadline" placeholder="Personalizados sob medida para sua festa ou marca" />
+                </label>
+                <label>
+                  WhatsApp para pedidos
+                  <input id="storeWhatsapp" placeholder="5511999999999" />
+                </label>
+                <label>
+                  Instagram
+                  <input id="storeInstagram" placeholder="https://instagram.com/sualoja" />
+                </label>
+                <label>
+                  Facebook
+                  <input id="storeFacebook" placeholder="https://facebook.com/sualoja" />
+                </label>
+                <label>
+                  TikTok
+                  <input id="storeTiktok" placeholder="https://tiktok.com/@sualoja" />
+                </label>
+                <label>
+                  YouTube
+                  <input id="storeYoutube" placeholder="https://youtube.com/@sualoja" />
+                </label>
+                <label>
+                  Site ou catálogo externo
+                  <input id="storeWebsite" placeholder="https://sualoja.com.br" />
+                </label>
+                <label>
+                  Cor de destaque
+                  <input id="storeAccent" type="color" value="#1e766f" />
+                </label>
+                <label class="full">
+                  Texto de apresentação
+                  <textarea id="storeDescription" rows="3" placeholder="Conte para o cliente o que sua loja vende e como funciona o atendimento."></textarea>
+                </label>
+                <div class="modal-actions">
+                  <button class="secondary-button" id="exportStoreData" type="button">Exportar base online</button>
+                  <button class="primary-button" type="submit">Salvar loja</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <h2>Prévia pública</h2>
+                <span id="storePreviewCount">0 produtos</span>
+              </div>
+              <div id="storePreview" class="store-preview"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="finance" class="view">
+          <div class="section-toolbar">
+            <div>
+              <h2>Financeiro</h2>
+              <p>Resumo de valores recebidos, pendentes, custos e margem.</p>
+            </div>
+          </div>
+          <div class="finance-layout">
+            <div id="financeSummary" class="metrics-grid compact"></div>
+            <div class="panel">
+              <div class="panel-heading">
+                <h2>Pedidos e pagamento</h2>
+                <span>controle rápido</span>
+              </div>
+              <div id="financeTable" class="table-wrap"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="orderModal">
+      <form id="orderForm" method="dialog" class="modal-card">
+        <div class="modal-heading">
+          <div>
+            <p class="eyebrow">Pedido</p>
+            <h2 id="orderModalTitle">Novo pedido</h2>
+          </div>
+          <button class="icon-button" value="cancel" type="submit" aria-label="Fechar">×</button>
+        </div>
+        <input type="hidden" id="orderId" />
+        <div class="form-grid">
+          <label>
+            Ordem de serviço
+            <input id="serviceOrderNumber" placeholder="Ex.: OS-2026-001" required />
+          </label>
+          <label>
+            Status da OS
+            <select id="serviceOrderStatus" required>
+              <option value="Planejamento">Planejamento</option>
+              <option value="Arte">Arte</option>
+              <option value="Aguardando aprovação">Aguardando aprovação</option>
+              <option value="Produção">Produção</option>
+              <option value="Conferência">Conferência</option>
+              <option value="Finalizada">Finalizada</option>
+            </select>
+          </label>
+          <label>
+            Cliente
+            <select id="orderCustomer" required></select>
+          </label>
+          <label>
+            Produto
+            <select id="orderProduct" required></select>
+          </label>
+          <label>
+            Quantidade
+            <input id="orderQuantity" min="1" type="number" required />
+          </label>
+          <label>
+            Valor total
+            <input id="orderPrice" min="0" step="0.01" type="number" required />
+          </label>
+          <label>
+            Custo estimado
+            <input id="orderCost" min="0" step="0.01" type="number" required />
+          </label>
+          <label>
+            Entrega
+            <input id="orderDueDate" type="date" required />
+          </label>
+          <label>
+            Status
+            <select id="orderStatus" required></select>
+          </label>
+          <label>
+            Pagamento
+            <select id="orderPayment" required>
+              <option value="Pendente">Pendente</option>
+              <option value="Parcial">Parcial</option>
+              <option value="Pago">Pago</option>
+            </select>
+          </label>
+          <label>
+            Prioridade
+            <select id="servicePriority" required>
+              <option value="Normal">Normal</option>
+              <option value="Alta">Alta</option>
+              <option value="Urgente">Urgente</option>
+            </select>
+          </label>
+          <label>
+            Responsável
+            <input id="serviceOwner" placeholder="Ex.: Produção, Ana, João..." required />
+          </label>
+          <label class="full">
+            Descrição da arte
+            <textarea id="serviceArt" rows="3" placeholder="Tema, cores, nomes, medidas, referência visual..."></textarea>
+          </label>
+          <label class="full">
+            Materiais e insumos
+            <textarea id="serviceMaterials" rows="3" placeholder="Caneca branca, papel fotográfico, vinil, embalagem, tinta..."></textarea>
+          </label>
+          <label class="full">
+            Instruções de produção
+            <textarea id="serviceInstructions" rows="3" placeholder="Configuração, temperatura, tempo, acabamento, conferência..."></textarea>
+          </label>
+          <fieldset class="checklist-field full">
+            <legend>Checklist da ordem de serviço</legend>
+            <label><input id="checkArtwork" type="checkbox" /> Arte conferida</label>
+            <label><input id="checkMaterial" type="checkbox" /> Material separado</label>
+            <label><input id="checkProduction" type="checkbox" /> Produção executada</label>
+            <label><input id="checkQuality" type="checkbox" /> Qualidade conferida</label>
+            <label><input id="checkPacked" type="checkbox" /> Embalado</label>
+          </fieldset>
+          <label class="full">
+            Observações
+            <textarea id="orderNotes" rows="3" placeholder="Ex.: tema, cores, nome personalizado, retirada..."></textarea>
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button class="secondary-button" value="cancel" type="submit">Cancelar</button>
+          <button class="primary-button" id="saveOrder" value="default" type="submit">Salvar pedido</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="serviceOrderModal">
+      <div class="modal-card service-order-sheet">
+        <div class="modal-heading">
+          <div>
+            <p class="eyebrow">Ordem de Serviço</p>
+            <h2 id="serviceSheetTitle">OS</h2>
+          </div>
+          <button class="icon-button" id="closeServiceOrder" type="button" aria-label="Fechar">×</button>
+        </div>
+        <div id="serviceOrderSheetContent"></div>
+        <div class="modal-actions">
+          <button class="secondary-button" id="printServiceOrder" type="button">Imprimir OS</button>
+          <button class="primary-button" id="editServiceOrder" type="button">Editar pedido</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="quickModal">
+      <form id="quickForm" method="dialog" class="modal-card narrow">
+        <div class="modal-heading">
+          <div>
+            <p class="eyebrow" id="quickEyebrow">Cadastro</p>
+            <h2 id="quickTitle">Adicionar</h2>
+          </div>
+          <button class="icon-button" value="cancel" type="submit" aria-label="Fechar">×</button>
+        </div>
+        <div id="quickFields" class="form-grid single"></div>
+        <div class="modal-actions">
+          <button class="secondary-button" value="cancel" type="submit">Cancelar</button>
+          <button class="primary-button" id="quickSave" value="default" type="submit">Salvar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
